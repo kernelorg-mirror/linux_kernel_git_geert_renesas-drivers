@@ -299,6 +299,7 @@ static const struct clk_id_map_entry r8a78000_cpg_default[] = {
 	MAP_FIXED(R8A78000_CPG_S0D24_HSCN_OTHER,	33M),
 	MAP_FIXED(R8A78000_CPG_SGASYNCD16_PERW_MAIN,	66M),
 	MAP_FIXED(R8A78000_CPG_S0ASYNCD8_PERW_MAIN,	100M),
+	MAP_FIXED(R8A78000_CPG_SGD4_PERW_MAIN,		266M),
 #undef MAP_FIXED
 };
 
@@ -317,6 +318,7 @@ static const struct clk_id_map_entry r8a78000_cpg_fw[] = {
 	{ R8A78000_CPG_SGASYNCD16_PERW_MAIN,	1651 },
 	{ R8A78000_CPG_S0ASYNCD8_PERW_MAIN,	1653 },
 	{ R8A78000_CPG_CANFD_SCP_MAIN,		1456 },
+	{ R8A78000_CPG_SGD4_PERW_MAIN,		1645 },
 };
 
 static const struct cpg_data r8a78000_cpg_data = {
