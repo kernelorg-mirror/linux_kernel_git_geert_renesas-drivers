@@ -326,7 +326,7 @@ static const struct clk_id_map_entry r8a78000_cpg_fw[] = {
 	{ R8A78000_CPG_SGD4_PERW_MAIN,		1645 },
 	/*
 	 * FIXME: RTCATCKI is actually a muxed clk selectable by the CKS_ARTCAC
-	 * register (EXTALR / LSIOSC (default)). We use the default for now
+	 * register (EXTALR / LSIOSC (default)). We use the default for now.
 	 */
 	{ R8A78000_CPG_RTCATCKI,		FIXED_CLK(240K) },
 };
