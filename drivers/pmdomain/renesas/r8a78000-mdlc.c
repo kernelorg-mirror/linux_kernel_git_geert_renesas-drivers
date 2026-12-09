@@ -673,6 +673,14 @@ static const struct power_id_map_entry r8a78000_mdlc_hscn_power_fw[] = {
 };
 
 static const struct mod_id_map_entry r8a78000_mdlc_hscn_mod_fw[] = {
+	{ 0x30, 312, -1 },	/* XPCS0 */
+	{ 0x31, 313, -1 },	/* XPCS1 */
+	{ 0x32, 314, -1 },	/* XPCS2 */
+	{ 0x33, 315, -1 },	/* XPCS3 */
+	{ 0x34, 316, -1 },	/* XPCS4 */
+	{ 0x35, 317, -1 },	/* XPCS5 */
+	{ 0x36, 318, -1 },	/* XPCS6 */
+	{ 0x37, 319, -1 },	/* XPCS7 */
 	{ 0x38, 320, -1 },	/* RSW3 */
 	{ 0x39, 321, -1 },	/* RSW3TSN */
 	{ 0x3a, 322, -1 },	/* RSW3AES */
