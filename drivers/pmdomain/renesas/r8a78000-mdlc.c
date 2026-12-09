@@ -665,6 +665,7 @@ static const struct mod_id_map_entry r8a78000_mdlc_aon_mod_fw[] = {
 static const struct power_id_map_entry r8a78000_mdlc_hscn_power_fw[] = {
 	{ 0, 14 },		/* PD_PCI4 */
 	{ 1, 15 },		/* PD_RSW */
+	{ 2, 16 },		/* PD_USB */
 	{ 3, 17 },		/* PD_MPP0 */
 	{ 4, 18 },		/* PD_MPP1 */
 	{ 5, 19 },		/* PD_MPP2 */
@@ -685,6 +686,10 @@ static const struct mod_id_map_entry r8a78000_mdlc_hscn_mod_fw[] = {
 	{ 0x42, 330, -1 },	/* RSW3TSNTES7 */
 	{ 0x43, 331, -1 },	/* RSW3MFWD */
 	{ 0x50, 332, -1 },	/* PFC_HSCN_GPIODM0 */
+	{ 0x60, 336, -1 },	/* US30 */
+	{ 0x61, 337, -1 },	/* US31 */
+	{ 0x62, 338, -1 },	/* US32 */
+	{ 0x63, 339, -1 },	/* US33 */
 	{ 0x64, 340, -1 },	/* MPPHY01 */
 	{ 0x65, 341, -1 },	/* MPPHY11 */
 	{ 0x66, 342, -1 },	/* MPPHY21 */
