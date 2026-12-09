@@ -663,6 +663,7 @@ static const struct mod_id_map_entry r8a78000_mdlc_aon_mod_fw[] = {
 };
 
 static const struct power_id_map_entry r8a78000_mdlc_hscn_power_fw[] = {
+	{ 1, 15 },		/* PD_RSW */
 	{ 3, 17 },		/* PD_MPP0 */
 	{ 4, 18 },		/* PD_MPP1 */
 	{ 5, 19 },		/* PD_MPP2 */
@@ -670,6 +671,18 @@ static const struct power_id_map_entry r8a78000_mdlc_hscn_power_fw[] = {
 };
 
 static const struct mod_id_map_entry r8a78000_mdlc_hscn_mod_fw[] = {
+	{ 0x38, 320, -1 },	/* RSW3 */
+	{ 0x39, 321, -1 },	/* RSW3TSN */
+	{ 0x3a, 322, -1 },	/* RSW3AES */
+	{ 0x3b, 323, -1 },	/* RSW3TSNTES0 */
+	{ 0x3c, 324, -1 },	/* RSW3TSNTES1 */
+	{ 0x3d, 325, -1 },	/* RSW3TSNTES2 */
+	{ 0x3e, 326, -1 },	/* RSW3TSNTES3 */
+	{ 0x3f, 327, -1 },	/* RSW3TSNTES4 */
+	{ 0x40, 328, -1 },	/* RSW3TSNTES5 */
+	{ 0x41, 329, -1 },	/* RSW3TSNTES6 */
+	{ 0x42, 330, -1 },	/* RSW3TSNTES7 */
+	{ 0x43, 331, -1 },	/* RSW3MFWD */
 	{ 0x50, 332, -1 },	/* PFC_HSCN_GPIODM0 */
 	{ 0x64, 340, -1 },	/* MPPHY01 */
 	{ 0x65, 341, -1 },	/* MPPHY11 */
