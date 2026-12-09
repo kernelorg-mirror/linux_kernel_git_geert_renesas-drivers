@@ -663,6 +663,7 @@ static const struct mod_id_map_entry r8a78000_mdlc_aon_mod_fw[] = {
 };
 
 static const struct power_id_map_entry r8a78000_mdlc_hscn_power_fw[] = {
+	{ 0, 14 },		/* PD_PCI4 */
 	{ 1, 15 },		/* PD_RSW */
 	{ 3, 17 },		/* PD_MPP0 */
 	{ 4, 18 },		/* PD_MPP1 */
@@ -689,6 +690,10 @@ static const struct mod_id_map_entry r8a78000_mdlc_hscn_mod_fw[] = {
 	{ 0x66, 342, -1 },	/* MPPHY21 */
 	{ 0x67, 343, -1 },	/* MPPHY31 */
 	{ 0x68, 344, -1 },	/* MPPHY02 */
+	{ 0x69, 345, -1 },	/* PCI401 */
+	{ 0x6a, 346, -1 },	/* PCI411 */
+	{ 0x6b, 347, -1 },	/* PCI402 */	// FIXME unused?
+	{ 0x6c, 348, -1 },	/* PCI412 */	// FIXME unused?
 };
 
 static const struct power_id_map_entry r8a78000_mdlc_pere_power_fw[] = {
