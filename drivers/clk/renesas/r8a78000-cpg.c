@@ -51,6 +51,7 @@ enum fixed_clk {
 	FIXED_CLK_200M,
 	FIXED_CLK_266M,
 	FIXED_CLK_OSC,
+	FIXED_CLK_USBSSP,
 };
 
 static const unsigned long r8a78000_cpg_fixed_clk_rates[] = {
@@ -66,6 +67,7 @@ static const unsigned long r8a78000_cpg_fixed_clk_rates[] = {
 	[FIXED_CLK_200M] = 200000000,
 	[FIXED_CLK_266M] = 266660000,
 	[FIXED_CLK_OSC] = 130208,
+	[FIXED_CLK_USBSSP] = 189400,
 };
 
 #define FIXED_CLK_OFFSET	0x8000
@@ -312,6 +314,7 @@ static const struct clk_id_map_entry r8a78000_cpg_default[] = {
 	MAP_FIXED(R8A78000_CPG_S0D4_PERE_MAIN,		200M),
 	MAP_FIXED(R8A78000_CPG_S0D24_PERE_MAIN,		33M),
 	MAP_FIXED(R8A78000_CPG_S0D24_HSCN_OTHER,	33M),
+	MAP_FIXED(R8A78000_CPG_S0D8_HSCN_PCI4,		100M),
 #undef MAP_FIXED
 };
 
@@ -345,6 +348,13 @@ static const struct clk_id_map_entry r8a78000_cpg_fw[] = {
 	{ R8A78000_CPG_S0D4_PERE_MAIN,		1686 },
 	{ R8A78000_CPG_S0D24_PERE_MAIN,		1690 },
 	{ R8A78000_CPG_S0D24_HSCN_OTHER,	1499 },
+	{ R8A78000_CPG_S0D8_HSCN_PCI4,		1506 },
+	/*
+	 * USBSSPCLK has EXTAL as a source divided by a fused value. The value
+	 * can be read from the USBSSPHSCNCKCR register. For now, we use the
+	 * default value for a 16.666MHz EXTAL as a fixed clock.
+	 */
+	{ R8A78000_CPG_USBSSPCLK_HSCN_PCI4,	FIXED_CLK(USBSSP) },
 	/*
 	 * FIXME: RTCATCKI is actually a muxed clk selectable by the CKS_ARTCAC
 	 * register (EXTALR / LSIOSC (default)). We use the default for now.
