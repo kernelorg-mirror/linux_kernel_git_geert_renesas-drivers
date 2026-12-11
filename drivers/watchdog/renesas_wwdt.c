@@ -17,6 +17,7 @@
 #include <linux/kernel.h>
 #include <linux/module.h>
 #include <linux/of.h>
+#include <linux/of_irq.h>
 #include <linux/platform_device.h>
 #include <linux/watchdog.h>
 
@@ -77,7 +78,7 @@ static int wwdt_probe(struct platform_device *pdev)
 	struct clk *clk;
 	unsigned long rate;
 	unsigned int interval, window_size;
-	int ret;
+	int num_irqs, ret;
 	u8 val;
 
 	priv = devm_kzalloc_obj(dev, *priv);
@@ -115,17 +116,6 @@ static int wwdt_probe(struct platform_device *pdev)
 	wdev->timeout = DIV_ROUND_UP(wdev->max_hw_heartbeat_ms, 1000);
 	watchdog_set_nowayout(wdev, true);
 
-	if (!(val & WDTA0ERM)) {
-		ret = platform_get_irq_byname(pdev, "error");
-		if (ret < 0)
-			return ret;
-
-		ret = devm_request_threaded_irq(dev, ret, NULL, wwdt_error_irq,
-						IRQF_ONESHOT, NULL, dev);
-		if (ret < 0)
-			return ret;
-	}
-
 	if (val & WDTA0WIE) {
 		ret = platform_get_irq_byname(pdev, "pretimeout");
 		if (ret < 0)
@@ -133,6 +123,19 @@ static int wwdt_probe(struct platform_device *pdev)
 
 		ret = devm_request_threaded_irq(dev, ret, NULL, wwdt_pretimeout_irq,
 						IRQF_ONESHOT, NULL, wdev);
+		if (ret < 0)
+			return ret;
+	}
+
+	num_irqs = of_irq_count(dev->of_node);
+
+	if (num_irqs > 1 && !(val & WDTA0ERM)) {
+		ret = platform_get_irq_byname(pdev, "error");
+		if (ret < 0)
+			return ret;
+
+		ret = devm_request_threaded_irq(dev, ret, NULL, wwdt_error_irq,
+						IRQF_ONESHOT, NULL, dev);
 		if (ret < 0)
 			return ret;
 	}
@@ -145,6 +148,7 @@ static int wwdt_probe(struct platform_device *pdev)
 static const struct of_device_id renesas_wwdt_ids[] = {
 	{ .compatible = "renesas,rcar-gen3-wwdt", },
 	{ .compatible = "renesas,rcar-gen4-wwdt", },
+	{ .compatible = "renesas,rcar-gen5-wwdt", },
 	{ /* sentinel */ }
 };
 MODULE_DEVICE_TABLE(of, renesas_wwdt_ids);
