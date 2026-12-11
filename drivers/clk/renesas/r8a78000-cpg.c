@@ -39,6 +39,7 @@ struct cpg_data {
 };
 
 enum fixed_clk {
+	FIXED_CLK_32768,
 	FIXED_CLK_240K,
 	FIXED_CLK_33M,
 	FIXED_CLK_37M5,
@@ -52,6 +53,7 @@ enum fixed_clk {
 };
 
 static const unsigned long r8a78000_cpg_fixed_clk_rates[] = {
+	[FIXED_CLK_32768] = 32768,
 	[FIXED_CLK_240K] = 240000,
 	[FIXED_CLK_33M] = 33333000,
 	[FIXED_CLK_37M5] = 37500000,
@@ -323,6 +325,11 @@ static const struct clk_id_map_entry r8a78000_cpg_fw[] = {
 	{ R8A78000_CPG_SGD32_PERW_BUS,		1660 },
 	{ R8A78000_CPG_S0ASYNCD8_PERW_BUS,	1665 },
 	{ R8A78000_CPG_SASYNCCK_I3C_PERW_BUS,	1668 },
+	/*
+	 * RCLK can be fused to have EXTALR or HSIOSC/8138 as a source. Up to
+	 * now, the fuse is considered not readable, but RCLK is always 32768.
+	 */
+	{ R8A78000_CPG_RCLK_RT_MAIN,		FIXED_CLK(32768) },
 	{ R8A78000_CPG_SCPBUSD4_SCP_MAIN,	1451 },
 	{ R8A78000_CPG_SCPBUSD6_SCP_MAIN,	1452 },
 	{ R8A78000_CPG_SCPBUSD16_SCP_MAIN,	1454 },
