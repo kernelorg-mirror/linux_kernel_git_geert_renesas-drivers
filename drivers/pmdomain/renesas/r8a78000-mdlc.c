@@ -714,6 +714,8 @@ static const struct mod_id_map_entry r8a78000_mdlc_perw_mod_fw[] = {
 static const struct mod_id_map_entry r8a78000_mdlc_rt_mod_fw[] = {
 	{ 0xa1, 387, -1 },	/* (R)WDT0 */
 	{ 0xa2, 388, -1 },	/* (R)WDT1 */
+	{ 0xcb, 429, -1 },	/* SWDT1 (FW wrongly calls it SWDT0) */
+	{ 0xcc, 430, -1 },	/* SWDT0 (FW wrongly calls it SWDT1) */
 };
 
 static const struct mod_id_map_entry r8a78000_mdlc_scp_mod_fw[] = {
