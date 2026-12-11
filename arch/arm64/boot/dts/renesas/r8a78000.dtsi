@@ -837,6 +837,17 @@
 			status = "disabled";
 		};
 
+		swdt: watchdog@1c050000 {
+			compatible = "renesas,r8a78000-wdt", "renesas,rcar-gen5-wdt";
+			reg = <0 0x1c050000 0 0x0c>;
+			interrupts = <GIC_ESPI 98 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&cpg R8A78000_CPG_OSCCLK>;
+			power-domains = <&mdlc_rt R8A78000_MDLC_PD_APL 0xcc>;
+			resets = <&mdlc_rt 0xcc>, <&mdlc_rt 0xcb>;
+			reset-names = "cnt", "bus";
+			status = "disabled";
+		};
+
 		/* Application Processors manage View-1 of a GIC-720AE */
 		gic: interrupt-controller@39000000 {
 			compatible = "arm,gic-v3";
