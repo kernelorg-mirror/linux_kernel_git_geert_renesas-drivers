@@ -103,6 +103,7 @@ static int wwdt_probe(struct platform_device *pdev)
 	if (val & WDTA0RUN)
 		set_bit(WDOG_HW_RUNNING, &wdev->status);
 
+writeb(0x7b, priv->base + WDTA0MD);
 	val = readb(priv->base + WDTA0MD);
 	interval = 1 << (9 + WDTA0OVF(val));
 	/* size of the closed(!) window per mille */
