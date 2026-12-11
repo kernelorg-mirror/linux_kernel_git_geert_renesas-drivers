@@ -714,6 +714,46 @@ static const struct mod_id_map_entry r8a78000_mdlc_perw_mod_fw[] = {
 static const struct mod_id_map_entry r8a78000_mdlc_rt_mod_fw[] = {
 	{ 0xa1, 387, -1 },	/* (R)WDT0 */
 	{ 0xa2, 388, -1 },	/* (R)WDT1 */
+	{ 0xa3, 389, -1 },	/* WWDT00 */
+	{ 0xa4, 390, -1 },	/* WWDT10 */
+	{ 0xa5, 391, -1 },	/* WWDT20 */
+	{ 0xa6, 392, -1 },	/* WWDT30 */
+	{ 0xa7, 393, -1 },	/* WWDT40 */
+	{ 0xa8, 394, -1 },	/* WWDT50 */
+	{ 0xa9, 395, -1 },	/* WWDT60 */
+	{ 0xaa, 396, -1 },	/* WWDT70 */
+	{ 0xab, 397, -1 },	/* WWDT80 */
+	{ 0xac, 398, -1 },	/* WWDT90 */
+	{ 0xad, 399, -1 },	/* WWDT100 */
+	{ 0xae, 400, -1 },	/* WWDT110 */
+	{ 0xaf, 401, -1 },	/* WWDT120 */
+	{ 0xb0, 402, -1 },	/* WWDT130 */
+	{ 0xb1, 403, -1 },	/* WWDT01 */
+	{ 0xb2, 404, -1 },	/* WWDT11 */
+	{ 0xb3, 405, -1 },	/* WWDT21 */
+	{ 0xb4, 406, -1 },	/* WWDT31 */
+	{ 0xb5, 407, -1 },	/* WWDT41 */
+	{ 0xb6, 408, -1 },	/* WWDT51 */
+	{ 0xb7, 409, -1 },	/* WWDT61 */
+	{ 0xb8, 410, -1 },	/* WWDT71 */
+	{ 0xb9, 411, -1 },	/* WWDT81 */
+	{ 0xba, 412, -1 },	/* WWDT91 */
+	{ 0xbb, 413, -1 },	/* WWDT101 */
+	{ 0xbc, 414, -1 },	/* WWDT111 */
+	{ 0xbd, 415, -1 },	/* WWDT121 */
+	{ 0xbe, 416, -1 },	/* WWDT131 */
+	{ 0xbf, 417, -1 },	/* WWDT140 */
+	{ 0xc0, 418, -1 },	/* WWDT141 */
+	{ 0xc1, 419, -1 },	/* WWDT150 */
+	{ 0xc2, 420, -1 },	/* WWDT151 */
+	{ 0xc3, 421, -1 },	/* WWDT160 */
+	{ 0xc4, 422, -1 },	/* WWDT161 */
+	{ 0xc5, 423, -1 },	/* WWDT170 */
+	{ 0xc6, 424, -1 },	/* WWDT171 */
+	{ 0xc7, 425, -1 },	/* WWDT180 */
+	{ 0xc8, 426, -1 },	/* WWDT181 */
+	{ 0xc9, 427, -1 },	/* WWDT190 */
+	{ 0xca, 428, -1 },	/* WWDT191 */
 	{ 0xcb, 429, -1 },	/* SWDT1 (FW wrongly calls it SWDT0) */
 	{ 0xcc, 430, -1 },	/* SWDT0 (FW wrongly calls it SWDT1) */
 };
