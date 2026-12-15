@@ -29,6 +29,7 @@ menuconfig ARCH_U8500
 	select REGULATOR_FIXED_VOLTAGE
 	select SOC_BUS
 	select RESET_CONTROLLER
+	select UX500_PM_DOMAIN
 	help
 	  Support for ST-Ericsson's Ux500 architecture
 
